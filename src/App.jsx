@@ -10,9 +10,9 @@ import { ToastContainer } from 'react-toastify';
 function App(){
   return(
     <>
-    <Cabecalho />
+    {/* <Cabecalho /> */}
     <Roteador />
-    <Rodape />
+    {/* <Rodape /> */}
     <ToastContainer />
 
     </>

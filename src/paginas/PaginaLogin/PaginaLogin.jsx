@@ -3,26 +3,26 @@ import Principal from "../../componentes/Principal/Principal";
 import CampoCustomizado from "../../componentes/CampoCustomizado/CampoCustomizado";
 import BotaoCustomizado from "../../componentes/BotaoCustomizado/BotaoCustomizado";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
+import { loginUsuario } from "../../servicos/usuarios-servico";
 
 function PaginaLogin() {
-    const navigate = useNavigate();
-const [formLogin, setFormLogin] = useState({
-    email: "",
-    senha: "",
-});
+    const [formLogin, setFormLogin] = useState({
+        email: "",
+        senha: "",
+    });
 
-const entrar = () => {
-    try{
-        if(!formLogin.email || !formLogin.senha){
-            throw new Error("Preencha todos os campos.")
+    const entrar = () => {
+        try {
+            if (!formLogin.email || !formLogin.senha) {
+                throw new Error("Preencha todos os campos.")
+            }
+            loginUsuario(formLogin)
+            window.location.href = "/"
+        } catch (error) {
+            toast.error("Usuário inválido") 
         }
-        loginUsuario(formLogin)
-        navigate("/")
-    }catch(error){
-        toast.error
     }
-}
 
     return (
         <Principal titulo="Login" >
@@ -35,10 +35,20 @@ const entrar = () => {
 
             <h2 className="PaginaLogin_titulo">Login</h2>
 
-            <CampoCustomizado label="Email" type="email" />
-            <CampoCustomizado label="Senha" type="password" />
+            <CampoCustomizado
+                label="Email"
+                type="email"
+                value={formLogin.email}
+                onChange={(e) => setFormLogin({ ...formLogin, email: e.target.value })}
+            />
+            <CampoCustomizado
+                label="Senha"
+                type="password"
+                value={formLogin.senha}
+                onChange={(e) => setFormLogin({ ...formLogin, senha: e.target.value })}
+            />
 
-            <BotaoCustomizado tipo="primario">
+            <BotaoCustomizado tipo="primario" aoClicar={entrar}>
                 Entrar
             </BotaoCustomizado>
 

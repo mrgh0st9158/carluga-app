@@ -22,16 +22,29 @@ export const salvarUsuario = (usuario) => {
   salvarNoLocalStorage("usuarios", usuarios);
 };
 
-export const login = (usuario) => {
+export const loginUsuario = (usuario) => {
   const usuarios = buscarNoLocalStorage("usuarios") || [];
 
   const usuarioEncontrado = usuarios.find(
-    (u) => u.email === usuario.email && u.senha === md5(usuario.senha)
+    (u) => u.email === usuario.email && u.senha === md5(usuario.senha),
   );
 
-  salvarNoLocalStorage("usuarioLogado", usuarioEncontrado)
-}
+  if (!usuarioEncontrado) {
+    throw new Error("Email ou senha inválidos.");
+  }
+
+  salvarNoLocalStorage("usuarioLogado", usuarioEncontrado.id);
+};
 
 export const buscarUsuarioLogado = () => {
-  return buscarNoLocalStorage("usuarioLogado")
+  const idUsuarioLogado = buscarNoLocalStorage("usuarioLogado")
+  const todosUsuarios = buscarNoLocalStorage("usuarios") || [];
+
+  return(
+    todosUsuarios.find((usuario) => usuario.id === idUsuarioLogado) || null
+  )
+}
+
+export const logoutUsuario = () => {
+  localStorage.removeItem("usuarioLogado")
 }

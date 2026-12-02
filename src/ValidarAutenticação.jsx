@@ -1,15 +1,19 @@
 import { Outlet } from "react-router-dom";
+import { buscarUsuarioLogado } from "./servicos/usuarios-servico";
 
-function ValidarAutenticacao(){
+function ValidarAutenticacao() {
     const usuarioLogado = buscarUsuarioLogado();
 
-    if (!usuarioLogado){
+    if (!usuarioLogado) {
         window.location.href = "/login"
         return null;
     }
 
-    return(
-        <Outlet />
+    return (
+        < >
+            <Outlet />
+        </>
+
     );
 }
 

@@ -9,7 +9,6 @@ import CampoCustomizado from "../../componentes/CampoCustomizado/CampoCustomizad
 import BotaoCustomizado from "../../componentes/BotaoCustomizado/BotaoCustomizado";
 import ModalConfirmacao from "../../componentes/ModalConfirmacao/ModalConfirmacao";
 
-import { BsSliders } from "react-icons/bs";
 import { BiSolidPencil } from "react-icons/bi";
 import { FaTrashAlt } from "react-icons/fa";
 import { salvarNoLocalStorage } from "../../servicos/localstorage-servico";

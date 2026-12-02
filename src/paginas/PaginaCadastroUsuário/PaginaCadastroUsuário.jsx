@@ -3,10 +3,12 @@ import Principal from "../../componentes/Principal/Principal"
 import CampoCustomizado from "../../componentes/CampoCustomizado/CampoCustomizado";
 import BotaoCustomizado from "../../componentes/BotaoCustomizado/BotaoCustomizado";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import {salvarUsuario} from "../../servicos/usuarios-servico"
 
 function PaginaCadastroUsuário() {
+    const navigate = useNavigate()
     const [formUsuario, setFormUsuario] = useState({
         id: "",
         nome: "",

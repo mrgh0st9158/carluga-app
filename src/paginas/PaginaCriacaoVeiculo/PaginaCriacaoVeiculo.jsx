@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from 'react-toastify';
+import axios from "axios";
 
 import "./PaginaCriacaoVeiculo.css"
 import Principal from "../../componentes/Principal/Principal";
 import CampoCustomizado from "../../componentes/CampoCustomizado/CampoCustomizado";
 import BotaoCustomizado from "../../componentes/BotaoCustomizado/BotaoCustomizado";
-import { formatarComMascara, MASCARA_ANO } from "../../utils/formatar-com-mascara";
+import { formatarComMascara, MASCARA_ANO, MASCARA_CEP } from "../../utils/formatar-com-mascara";
 import { salvarVeiculo, buscarVeiculos } from "../../servicos/veiculos-servico";
 
 import { FaCarAlt } from "react-icons/fa";
@@ -25,6 +26,11 @@ function PaginaCriacaoVeiculo() {
         seguro: "",
         limiteKm: "",
         valorVeiculo: "",
+        cep: "",
+        estado: "",
+        cidade: "",
+        bairro: "",
+        rua: "",
 
     });
 
@@ -79,14 +85,33 @@ function PaginaCriacaoVeiculo() {
         navigate("/lista-veiculos");
     };
 
-    const formatarMoeda = (valor) => {
-    const numero = Number(valor.replace(/\D/g, "")) / 100;
+    const buscarCEP = async () => {
+        try{
+            const resposta = await axios.get(
+                `https://viacep.com.br/ws/${formVeiculo.cep}/json/`
+            );
 
-    return new Intl.NumberFormat("pt-BR", {
-        style: "currency",
-        currency: "BRL"
-    }).format(numero);
-};
+            setFormVeiculo({
+                ...formVeiculo,
+                estado: resposta.data.estado,
+                cidade: resposta.data.localidade,
+                bairro: resposta.data.bairro,
+                rua: resposta.data.logradouro,
+            })
+
+        } catch(error){
+            console.log(error)
+        }
+    }
+
+    const formatarMoeda = (valor) => {
+        const numero = Number(valor.replace(/\D/g, "")) / 100;
+
+        return new Intl.NumberFormat("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        }).format(numero);
+    };
 
     const titulo = formVeiculo.id ? "Editar Veiculo" : "Novo Veiculo";
 
@@ -107,8 +132,10 @@ function PaginaCriacaoVeiculo() {
                 value={formVeiculo.ano}
                 icone={<FaCalendarAlt />}
                 onChange={(e) =>
-                    setFormVeiculo({ ...formVeiculo, ano: 
-                        formatarComMascara(e.target.value, MASCARA_ANO)})
+                    setFormVeiculo({
+                        ...formVeiculo, ano:
+                            formatarComMascara(e.target.value, MASCARA_ANO)
+                    })
                 }
             />
 
@@ -216,6 +243,64 @@ function PaginaCriacaoVeiculo() {
                     })
                 }
 
+            />
+
+            <hr />
+            <h2>Endereço</h2>
+
+            <CampoCustomizado
+                label="CEP"
+                value={formVeiculo.cep}
+                onChange={(e) =>
+                    setFormVeiculo({
+                        ...formVeiculo, cep: formatarComMascara(e.target.value, MASCARA_CEP)
+                    })
+                }
+                onBlur={buscarCEP}
+            />
+
+            <CampoCustomizado
+                label="Estado"
+                value={formVeiculo.estado}
+                onChange={(e) =>
+                    setFormVeiculo({
+                        ...formVeiculo, estado: e.target.value
+                    })
+                }
+                onBlur={buscarCEP}
+            />
+
+            <CampoCustomizado
+                label="Cidade"
+                value={formVeiculo.cidade}
+                onChange={(e) =>
+                    setFormVeiculo({
+                        ...formVeiculo, cidade: e.target.value
+                    })
+                }
+                onBlur={buscarCEP}
+            />
+
+            <CampoCustomizado
+                label="Bairro"
+                value={formVeiculo.bairro}
+                onChange={(e) =>
+                    setFormVeiculo({
+                        ...formVeiculo, bairro: e.target.value
+                    })
+                }
+                onBlur={buscarCEP}
+            />
+
+            <CampoCustomizado
+                label="Rua"
+                value={formVeiculo.rua}
+                onChange={(e) =>
+                    setFormVeiculo({
+                        ...formVeiculo, rua: e.target.value
+                    })
+                }
+                onBlur={buscarCEP}
             />
 
             <div className="container_imagem">

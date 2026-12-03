@@ -16,3 +16,4 @@ export const formatarComMascara = (value, mask) => {
 };
 
 export const MASCARA_ANO = "####";
+export const MASCARA_CEP = "#####-###";

@@ -3,23 +3,23 @@ import BotaoCustomizado from "../../componentes/BotaoCustomizado/BotaoCustomizad
 
 import { useNavigate } from "react-router-dom";
 
-function PaginaInicial(){
+function PaginaInicial() {
     const navigate = useNavigate()
 
-    return(
+    return (
         <Principal titulo="Página Inicial">
             <BotaoCustomizado
-            tipo="primario"
-            aoClicar={() => navigate("/criacao-veiculo")}>
-            
-             Criação de Veículo
+                tipo="primario"
+                aoClicar={() => navigate("/criacao-veiculo")}>
+
+                Criação de Veículo
             </BotaoCustomizado>
 
             <BotaoCustomizado
-            tipo="secundario"
-            aoClicar={() => navigate("/lista-veiculos")}>
+                tipo="secundario"
+                aoClicar={() => navigate("/lista-veiculos")}>
 
-            Lista de Veículos
+                Lista de Veículos
             </BotaoCustomizado>
 
         </Principal>

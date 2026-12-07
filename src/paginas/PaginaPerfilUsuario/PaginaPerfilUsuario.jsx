@@ -27,8 +27,8 @@ function PaginaPerfilUsuario() {
 
     return (
         <Principal titulo="Meu Perfil" voltarPara="/">
-            <label htmlFor="fotoUsuario">
-                <Avatar nome={usuarioLogado.nome} imagem={fotoUsuario} />
+            <label htmlFor="fotoUsuario" style={{ cursor: "pointer", margin: "0 auto" }} >
+                <Avatar nome={usuarioLogado.nome} imagem={fotoUsuario} tamanho={128} />
                 <CampoCustomizado
                     id="fotoUsuario"
                     type="file"

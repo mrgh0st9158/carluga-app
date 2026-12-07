@@ -4,7 +4,13 @@
     align-items: center;
     justify-content: space-between;
     padding: 0px 8px;
+}
 
-
+.Cabecalho_root span{
     font-size: 40px;
+}
+
+.Cabecalho_root svg:hover, .Avatar_root:hover{
+    scale: 1.09;
+    opacity: 0.75;
 }

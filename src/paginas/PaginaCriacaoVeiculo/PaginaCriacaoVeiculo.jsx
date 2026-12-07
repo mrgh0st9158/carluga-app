@@ -309,6 +309,7 @@ function PaginaCriacaoVeiculo() {
                     type="file"
                     accept="image/*"
                     label="Foto do Veículo"
+                    style={{display: "none"}}
                     onChange={(e) => {
                         const imagem = e.target.files[0];
                         if (imagem) {
